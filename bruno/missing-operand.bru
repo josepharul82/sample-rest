@@ -1,0 +1,21 @@
+meta {
+  name: Missing operand
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/operations/subtraction
+  body: json
+  auth: none
+}
+
+body:json {
+  {"left": 7.5}
+}
+
+tests {
+  test("Returns HTTP 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}

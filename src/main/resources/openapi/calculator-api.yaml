@@ -3,13 +3,19 @@ info:
   title: Calculator API
   description: >
     Contract-first calculator. Each arithmetic operation is its own resource
-    and is implemented by a dedicated service. Addition is the first operation.
+    and is implemented by a dedicated service.
   version: 1.0.0
 servers:
   - url: http://localhost:8080
 tags:
   - name: addition
     description: Addition operation
+  - name: subtraction
+    description: Subtraction operation
+  - name: multiplication
+    description: Multiplication operation
+  - name: division
+    description: Division operation
 paths:
   /operations/addition:
     post:
@@ -33,6 +39,72 @@ paths:
                 $ref: '#/components/schemas/AdditionResponse'
         '400':
           description: The request is missing an operand or is not valid JSON
+  /operations/subtraction:
+    post:
+      tags:
+        - subtraction
+      operationId: subtract
+      summary: Subtract two numbers
+      description: Returns the exact difference of the left and right operands.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubtractionRequest'
+      responses:
+        '200':
+          description: The difference of the two operands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubtractionResponse'
+        '400':
+          description: The request is missing an operand or is not valid JSON
+  /operations/multiplication:
+    post:
+      tags:
+        - multiplication
+      operationId: multiply
+      summary: Multiply two numbers
+      description: Returns the exact product of the left and right operands.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MultiplicationRequest'
+      responses:
+        '200':
+          description: The product of the two operands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MultiplicationResponse'
+        '400':
+          description: The request is missing an operand or is not valid JSON
+  /operations/division:
+    post:
+      tags:
+        - division
+      operationId: divide
+      summary: Divide two numbers
+      description: Divides left by right using DECIMAL128 (34 significant digits, half-even rounding).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DivisionRequest'
+      responses:
+        '200':
+          description: The quotient of the two operands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DivisionResponse'
+        '400':
+          description: The divisor is zero, an operand is missing, or the request is invalid JSON
 components:
   schemas:
     AdditionRequest:
@@ -60,3 +132,78 @@ components:
           type: number
           description: Sum of the operands
           example: 5
+    SubtractionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          description: Left operand
+          example: 10.5
+        right:
+          type: number
+          description: Right operand
+          example: 3.25
+    SubtractionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          description: Difference of the operands
+          example: 7.25
+    MultiplicationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          description: Left operand
+          example: -2.5
+        right:
+          type: number
+          description: Right operand
+          example: 4
+    MultiplicationResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          description: Product of the operands
+          example: -10
+    DivisionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          description: Left operand
+          example: 7.5
+        right:
+          type: number
+          description: Right operand
+          example: 2
+    DivisionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          description: Quotient of the operands
+          example: 3.75

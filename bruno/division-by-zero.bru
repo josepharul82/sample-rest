@@ -1,0 +1,21 @@
+meta {
+  name: Division by zero
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/operations/division
+  body: json
+  auth: none
+}
+
+body:json {
+  {"left": 7.5, "right": 0}
+}
+
+tests {
+  test("Returns HTTP 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}

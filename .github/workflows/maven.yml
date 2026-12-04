@@ -2,35 +2,36 @@ name: Java CI avec Maven
 
 on:
   push:
-    branches: [ "main", "develop" ]
+    branches: [main, develop, 'release/**']
   pull_request:
-    branches: [ "main", "develop" ]
+    branches: [main, develop, 'release/**']
+
+permissions:
+  contents: read
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Récupérer le code du dépôt
       - name: Checkout du code
         uses: actions/checkout@v4
 
-      # 2. Configurer le JDK (Java 21 LTS par exemple) et le cache Maven
       - name: Configuration de Java 21
         uses: actions/setup-java@v4
         with:
           java-version: '21'
-          distribution: 'temurin'
+          distribution: temurin
           cache: maven
 
-      # 3. Compiler le projet et exécuter les tests unitaires
-      - name: Compilation et Tests
+      - name: Compilation, tests et couverture
         run: mvn -B clean verify
 
-      # 4. (Optionnel) Sauvegarder le fichier .jar généré comme artefact
-      - name: Archiver le JAR
-        if: success()
+      - name: Archiver le JAR et le rapport JaCoCo
         uses: actions/upload-artifact@v4
         with:
-          name: application-jar
-          path: target/*.jar
+          name: calculator-build
+          path: |
+            target/*.jar
+            target/site/jacoco/
+          if-no-files-found: error
