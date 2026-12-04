@@ -10,6 +10,8 @@ servers:
 tags:
   - name: addition
     description: Addition operation
+  - name: subtraction
+    description: Subtraction operation
 paths:
   /operations/addition:
     post:
@@ -31,6 +33,28 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AdditionResponse'
+        '400':
+          description: The request is missing an operand or is not valid JSON
+  /operations/subtraction:
+    post:
+      tags:
+        - subtraction
+      operationId: subtract
+      summary: Subtract two numbers
+      description: Returns the exact difference left minus right.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubtractionRequest'
+      responses:
+        '200':
+          description: The difference of the two operands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubtractionResponse'
         '400':
           description: The request is missing an operand or is not valid JSON
 components:
@@ -60,3 +84,28 @@ components:
           type: number
           description: Sum of the operands
           example: 5
+    SubtractionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          description: Left operand
+          example: 5
+        right:
+          type: number
+          description: Right operand
+          example: 3
+    SubtractionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          description: Difference of the operands
+          example: 2
