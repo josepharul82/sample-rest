@@ -8,11 +8,35 @@ info:
 servers:
   - url: http://localhost:8080
 tags:
+  - name: multiplication
+    description: Multiplication operation
   - name: subtraction
     description: Subtraction operation
   - name: addition
     description: Addition operation
 paths:
+  /operations/multiplication:
+    post:
+      tags:
+        - multiplication
+      operationId: multiply
+      summary: Multiply two numbers
+      description: Returns the multiplication result of the left and right operands.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MultiplicationRequest'
+      responses:
+        '200':
+          description: The result of the multiplication
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MultiplicationResponse'
+        '400':
+          description: The request is missing an operand or is not valid JSON
   /operations/subtraction:
     post:
       tags:
@@ -59,6 +83,28 @@ paths:
           description: The request is missing an operand or is not valid JSON
 components:
   schemas:
+    MultiplicationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          example: 2
+        right:
+          type: number
+          example: 3
+    MultiplicationResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          example: 6
     SubtractionRequest:
       type: object
       additionalProperties: false
