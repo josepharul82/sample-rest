@@ -10,6 +10,12 @@ servers:
 tags:
   - name: addition
     description: Addition operation
+  - name: subtraction
+    description: Subtraction operation
+  - name: multiplication
+    description: Multiplication operation
+  - name: division
+    description: Division operation
 paths:
   /operations/addition:
     post:
@@ -33,6 +39,76 @@ paths:
                 $ref: '#/components/schemas/AdditionResponse'
         '400':
           description: The request is missing an operand or is not valid JSON
+  /operations/subtraction:
+    post:
+      tags:
+        - subtraction
+      operationId: subtract
+      summary: Subtract two numbers
+      description: Returns the exact difference left - right.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubtractionRequest'
+      responses:
+        '200':
+          description: The difference of the two operands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubtractionResponse'
+        '400':
+          description: The request is missing an operand or is not valid JSON
+  /operations/multiplication:
+    post:
+      tags:
+        - multiplication
+      operationId: multiply
+      summary: Multiply two numbers
+      description: Returns the exact product left * right.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MultiplicationRequest'
+      responses:
+        '200':
+          description: The product of the two operands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MultiplicationResponse'
+        '400':
+          description: The request is missing an operand or is not valid JSON
+  /operations/division:
+    post:
+      tags:
+        - division
+      operationId: divide
+      summary: Divide two numbers
+      description: >
+        Returns left / right. A non-terminating result is rounded to 16
+        significant digits. Dividing by zero is rejected with a 400 response.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DivisionRequest'
+      responses:
+        '200':
+          description: The quotient of the two operands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DivisionResponse'
+        '400':
+          description: >
+            The request is missing an operand, is not valid JSON, or the right
+            operand is zero (problem details body)
 components:
   schemas:
     AdditionRequest:
@@ -60,3 +136,78 @@ components:
           type: number
           description: Sum of the operands
           example: 5
+    SubtractionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          description: Left operand
+          example: 5
+        right:
+          type: number
+          description: Right operand
+          example: 3
+    SubtractionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          description: Difference left - right
+          example: 2
+    MultiplicationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          description: Left operand
+          example: 2
+        right:
+          type: number
+          description: Right operand
+          example: 3
+    MultiplicationResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          description: Product left * right
+          example: 6
+    DivisionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          description: Left operand (dividend)
+          example: 10
+        right:
+          type: number
+          description: Right operand (divisor), must not be zero
+          example: 4
+    DivisionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          description: Quotient left / right
+          example: 2.5
