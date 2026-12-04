@@ -8,9 +8,33 @@ info:
 servers:
   - url: http://localhost:8080
 tags:
+  - name: subtraction
+    description: Subtraction operation
   - name: addition
     description: Addition operation
 paths:
+  /operations/subtraction:
+    post:
+      tags:
+        - subtraction
+      operationId: subtract
+      summary: Subtract two numbers
+      description: Returns the exact difference left minus right.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubtractionRequest'
+      responses:
+        '200':
+          description: The difference of the two operands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubtractionResponse'
+        '400':
+          description: The request is missing an operand or is not valid JSON
   /operations/addition:
     post:
       tags:
@@ -35,6 +59,28 @@ paths:
           description: The request is missing an operand or is not valid JSON
 components:
   schemas:
+    SubtractionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          example: 5
+        right:
+          type: number
+          example: 3
+    SubtractionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          example: 2
     AdditionRequest:
       type: object
       additionalProperties: false
