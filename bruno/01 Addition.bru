@@ -1,0 +1,25 @@
+meta {
+  name: Addition
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/operations/addition
+  body: json
+  auth: none
+}
+
+body:json {
+  {"left": 2, "right": 3}
+}
+
+tests {
+  test("le statut est 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("le resultat vaut 5", function () {
+    expect(res.getBody().result).to.equal(5);
+  });
+}
