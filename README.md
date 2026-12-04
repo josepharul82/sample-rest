@@ -1,36 +1,47 @@
 # sample-rest
 
-Contract-first calculator API on Java 21 and Spring Boot. Addition is the first operation. Each operation has its own service.
+Contract-first calculator API on Java 21 and Spring Boot. Each operation has its own service.
 
-## Contract
+## HTTP API
 
-The HTTP contract lives in `src/main/resources/openapi/calculator-api.yaml`. The Maven build generates the API interface and models from that file. Hand-written code implements the interface and does not edit generated sources.
+All operations accept a JSON body with numeric `left` and `right` operands
+and return a JSON body with a numeric `result`.
 
-`POST /operations/addition`
+| Method and path | Calculation |
+| --- | --- |
+| `POST /operations/addition` | `left + right` |
+| `POST /operations/subtraction` | `left - right` |
+| `POST /operations/multiplication` | `left * right` |
+| `POST /operations/division` | `left / right` |
 
-```json
-{ "left": 2, "right": 3 }
-```
+For example, addition with `{"left":2,"right":3}` returns `{"result":5}`.
+The API returns HTTP 400 for missing operands, invalid JSON, and division by
+zero. Division uses DECIMAL128 precision (34 significant digits, half-even
+rounding).
 
-```json
-{ "result": 5 }
-```
+The Maven build generates interfaces and models from
+`src/main/resources/openapi/calculator-api.yaml`.
 
-## Run
+## Build and test
 
-```bash
-mvn test
+```sh
+mvn clean verify
 mvn spring-boot:run
 ```
 
-Swagger UI is served at `http://localhost:8080/swagger-ui.html`.
+Open the JaCoCo report at `target/site/jacoco/index.html`. It covers
+hand-written classes and excludes generated OpenAPI code. GitHub Actions
+runs the same build and uploads the JAR and coverage report.
 
-## Tests
+Swagger UI is at `http://localhost:8080/swagger-ui.html`.
 
-Unit tests for `AdditionService` were written before the implementation. They cover positive, negative, zero, and decimal operands, and they reject a missing operand. `AdditionControllerTest` checks that the HTTP contract delegates to that service.
+## Bruno
 
-## Next operation
+Open the `bruno` folder as a collection and choose the **Local** environment.
+With the API running, use **Run Collection** or run the following from the
+repository root with the Bruno CLI installed.
 
-1. Add a path and schemas to the OpenAPI file.
-2. Write a unit test for a new service, then implement the service.
-3. Implement the generated API interface and delegate to that service.
+```sh
+cd bruno
+bru run --env Local
+```
