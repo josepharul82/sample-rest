@@ -1,0 +1,25 @@
+meta {
+  name: Division
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/operations/division
+  body: json
+  auth: none
+}
+
+body:json {
+  {"left": 6, "right": 3}
+}
+
+tests {
+  test("le statut est 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("le resultat vaut 2", function () {
+    expect(res.getBody().result).to.equal(2);
+  });
+}

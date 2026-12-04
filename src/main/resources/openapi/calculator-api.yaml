@@ -8,9 +8,81 @@ info:
 servers:
   - url: http://localhost:8080
 tags:
+  - name: division
+    description: Division operation
+  - name: multiplication
+    description: Multiplication operation
+  - name: subtraction
+    description: Subtraction operation
   - name: addition
     description: Addition operation
 paths:
+  /operations/division:
+    post:
+      tags:
+        - division
+      operationId: divide
+      summary: Divide two numbers
+      description: Returns the division result of the left and right operands.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DivisionRequest'
+      responses:
+        '200':
+          description: The result of the division
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DivisionResponse'
+        '400':
+          description: The request is missing an operand, is not valid JSON, or divides by zero
+  /operations/multiplication:
+    post:
+      tags:
+        - multiplication
+      operationId: multiply
+      summary: Multiply two numbers
+      description: Returns the multiplication result of the left and right operands.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MultiplicationRequest'
+      responses:
+        '200':
+          description: The result of the multiplication
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MultiplicationResponse'
+        '400':
+          description: The request is missing an operand or is not valid JSON
+  /operations/subtraction:
+    post:
+      tags:
+        - subtraction
+      operationId: subtract
+      summary: Subtract two numbers
+      description: Returns the exact difference left minus right.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubtractionRequest'
+      responses:
+        '200':
+          description: The difference of the two operands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubtractionResponse'
+        '400':
+          description: The request is missing an operand or is not valid JSON
   /operations/addition:
     post:
       tags:
@@ -35,6 +107,72 @@ paths:
           description: The request is missing an operand or is not valid JSON
 components:
   schemas:
+    DivisionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          example: 6
+        right:
+          type: number
+          example: 3
+    DivisionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          example: 2
+    MultiplicationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          example: 2
+        right:
+          type: number
+          example: 3
+    MultiplicationResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          example: 6
+    SubtractionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          example: 5
+        right:
+          type: number
+          example: 3
+    SubtractionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          example: 2
     AdditionRequest:
       type: object
       additionalProperties: false

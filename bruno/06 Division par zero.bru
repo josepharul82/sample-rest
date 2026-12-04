@@ -1,0 +1,21 @@
+meta {
+  name: Division par zero
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/operations/division
+  body: json
+  auth: none
+}
+
+body:json {
+  {"left": 1, "right": 0}
+}
+
+tests {
+  test("le statut est 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}

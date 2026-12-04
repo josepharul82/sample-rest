@@ -1,0 +1,25 @@
+meta {
+  name: Soustraction
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/operations/subtraction
+  body: json
+  auth: none
+}
+
+body:json {
+  {"left": 5, "right": 3}
+}
+
+tests {
+  test("le statut est 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("le resultat vaut 2", function () {
+    expect(res.getBody().result).to.equal(2);
+  });
+}

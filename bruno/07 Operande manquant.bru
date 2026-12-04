@@ -1,0 +1,21 @@
+meta {
+  name: Operande manquant
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/operations/subtraction
+  body: json
+  auth: none
+}
+
+body:json {
+  {"left": 5}
+}
+
+tests {
+  test("le statut est 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}

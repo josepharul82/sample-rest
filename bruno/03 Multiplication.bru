@@ -1,0 +1,25 @@
+meta {
+  name: Multiplication
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/operations/multiplication
+  body: json
+  auth: none
+}
+
+body:json {
+  {"left": 2, "right": 3}
+}
+
+tests {
+  test("le statut est 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("le resultat vaut 6", function () {
+    expect(res.getBody().result).to.equal(6);
+  });
+}
